@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="calculator" aria-label="Calculator">
+
+        <!-- Display: upar chhoti line (history), neeche badi line (current number) -->
+        <div class="display" aria-live="polite">
+            <div class="history" id="history"></div>
+            <div class="current" id="current">0</div>
+        </div>
+
+        <!-- Buttons: data-num = number, data-op = operator, data-action = special button -->
+        <div class="keys">
+            <button class="key func" data-action="clear">AC</button>
+            <button class="key func" data-action="delete" aria-label="Delete">DEL</button>
+            <button class="key func" data-action="percent">%</button>
+            <button class="key op" data-op="÷" aria-label="Divide">÷</button>
+
+            <button class="key" data-num="7">7</button>
+            <button class="key" data-num="8">8</button>
+            <button class="key" data-num="9">9</button>
+            <button class="key op" data-op="×" aria-label="Multiply">×</button>
+
+            <button class="key" data-num="4">4</button>
+            <button class="key" data-num="5">5</button>
+            <button class="key" data-num="6">6</button>
+            <button class="key op" data-op="−" aria-label="Subtract">−</button>
+
+            <button class="key" data-num="1">1</button>
+            <button class="key" data-num="2">2</button>
+            <button class="key" data-num="3">3</button>
+            <button class="key op" data-op="+" aria-label="Add">+</button>
+
+            <button class="key zero" data-num="0">0</button>
+            <button class="key" data-action="dot">.</button>
+            <button class="key equals" data-action="equals" aria-label="Equals">=</button>
+        </div>
+
+    </main>
+
+    <!-- JavaScript file -->
+    <script src="script.js"></script>
+</body>
+
+</html>

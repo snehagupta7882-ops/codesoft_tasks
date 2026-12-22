@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recipe App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a class="logo" href="#welcome">🍲 Recipe App</a>
+        <nav>
+            <a href="#home">Recipes</a>
+            <a href="#detail">Detail</a>
+            <a href="#method">Method</a>
+            <a class="btn small" href="#home">Get Start</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ========== 1. WELCOME PAGE ========== -->
+        <section id="welcome" class="hero">
+            <div class="hero-text">
+                <h1>Welcome to recipe app</h1>
+                <p>Explore popular recipes, see every ingredient, follow simple steps and save the ones you love.</p>
+                <a class="btn" href="#home">Get Start</a>
+            </div>
+
+            <!-- Welcome screen (photo: images/welcome.jpg) -->
+            <div class="phone" aria-hidden="true">
+                <div class="welcome-screen photo" data-emoji="🍛">
+                    <img src="images/welcome.jpg" alt="" onerror="this.remove()">
+                    <div class="welcome-overlay">
+                        <h2>welcome<br>to<br>recipe app</h2>
+                        <span class="btn">Get Start</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 2. HOME PAGE ========== -->
+        <section id="home">
+            <div class="app-panel">
+                <div class="greeting">
+                    <div>
+                        <h2>Hi, User</h2>
+                        <p>Explore the recipes</p>
+                    </div>
+                    <div class="avatar" aria-hidden="true">👤</div>
+                </div>
+
+                <label class="sr-only" for="search">Search your favourite food recipe</label>
+                <input id="search" class="search" type="search" placeholder="🔍  Search your favourite food recipe">
+
+                <!-- Categories -->
+                <div class="cats" role="group" aria-label="Categories">
+                    <button class="cat active" data-cat="all"><span>☰</span>All</button>
+                    <button class="cat" data-cat="breakfast"><span>🍳</span>Breakfast</button>
+                    <button class="cat" data-cat="dessert"><span>🍰</span>Dessert</button>
+                    <button class="cat" data-cat="dinner"><span>🍽️</span>Dinner</button>
+                    <button class="cat" data-cat="drink"><span>🥤</span>Drink</button>
+                </div>
+
+                <h3>Popular recipes</h3>
+                <div class="recipes" id="recipeGrid">
+
+                    <article class="recipe" data-cat="dinner" data-name="chole">
+                        <div class="photo" data-emoji="🫘"><img src="images/chole.jpg" alt="Chole"
+                                onerror="this.remove()"></div>
+                        <h4>Chole</h4>
+                        <p>veg · Medium · 30 min</p>
+                        <div class="row"><a class="view" href="#detail">VIEW</a><button class="fav"
+                                aria-label="Add Chole to favourites">☆</button></div>
+                    </article>
+
+                    <article class="recipe" data-cat="dinner" data-name="paneer masala">
+                        <div class="photo" data-emoji="🍛"><img src="images/paneer-masala.jpg" alt="Paneer masala"
+                                onerror="this.remove()"></div>
+                        <h4>Paneer masala</h4>
+                        <p>veg · Easy · 25 min</p>
+                        <div class="row"><a class="view" href="#detail">VIEW</a><button class="fav"
+                                aria-label="Add Paneer masala to favourites">☆</button></div>
+                    </article>
+
+                    <article class="recipe" data-cat="breakfast dinner" data-name="litti chokha">
+                        <div class="photo" data-emoji="🥔"><img src="images/litti-chokha.jpg" alt="Litti chokha"
+                                onerror="this.remove()"></div>
+                        <h4>Litti chokha</h4>
+                        <p>veg · Hard · 60 min</p>
+                        <div class="row"><a class="view" href="#detail">VIEW</a><button class="fav"
+                                aria-label="Add Litti chokha to favourites">☆</button></div>
+                    </article>
+
+                    <article class="recipe" data-cat="dinner" data-name="chicken masala">
+                        <div class="photo" data-emoji="🍗"><img src="images/chicken-masala.jpg" alt="Chicken masala"
+                                onerror="this.remove()"></div>
+                        <h4>Chicken masala</h4>
+                        <p>non veg · Easy · 35 min</p>
+                        <div class="row"><a class="view" href="#detail">VIEW</a><button class="fav"
+                                aria-label="Add Chicken masala to favourites">☆</button></div>
+                    </article>
+
+                </div>
+                <p class="empty" id="empty" hidden>No recipes found. Try another search or category.</p>
+            </div>
+        </section>
+
+        <!-- ========== 3. DETAIL RECIPE PAGE ========== -->
+        <section id="detail">
+            <h2>Delicious Paneer Recipe</h2>
+            <div class="detail-grid">
+
+                <div>
+                    <div class="photo big" data-emoji="🍛"><img src="images/paneer-dish.jpg"
+                            alt="Delicious paneer recipe" onerror="this.remove()"></div>
+
+                    <div class="actions">
+                        <button class="btn" id="shareBtn">Share</button>
+                        <a class="btn" href="#method">Detail Instruction</a>
+                        <button class="btn" id="saveBtn">Save Recipe</button>
+                    </div>
+                    <p class="toast" id="toast" role="status"></p>
+                </div>
+
+                <div>
+                    <h3>Ingredients</h3>
+                    <div class="ingredients">
+                        <div class="ing">
+                            <div class="photo" data-emoji="🧀"><img src="images/paneer.jpg" alt=""
+                                    onerror="this.remove()"></div><small>Paneer cube</small><b>200g</b>
+                        </div>
+                        <div class="ing">
+                            <div class="photo" data-emoji="🧅"><img src="images/onion.jpg" alt=""
+                                    onerror="this.remove()"></div><small>onion chopped</small><b>3</b>
+                        </div>
+                        <div class="ing">
+                            <div class="photo" data-emoji="🧄"><img src="images/garlic.jpg" alt=""
+                                    onerror="this.remove()"></div><small>Garlic chopped</small><b>6-8</b>
+                        </div>
+                        <div class="ing">
+                            <div class="photo" data-emoji="🫚"><img src="images/ginger.jpg" alt=""
+                                    onerror="this.remove()"></div><small>ginger chopped</small><b>half</b>
+                        </div>
+                        <div class="ing">
+                            <div class="photo" data-emoji="🍅"><img src="images/tomato.jpg" alt=""
+                                    onerror="this.remove()"></div><small>tomatoes chopped</small><b>4</b>
+                        </div>
+                        <div class="ing">
+                            <div class="photo" data-emoji="🥜"><img src="images/cashew.jpg" alt=""
+                                    onerror="this.remove()"></div><small>cashew paste</small><b>1 tsp</b>
+                        </div>
+                        <div class="ing">
+                            <div class="photo" data-emoji="🌶️"><img src="images/paneer-masala-powder.jpg" alt=""
+                                    onerror="this.remove()"></div><small>paneer masala</small><b>2 tsp</b>
+                        </div>
+                        <div class="ing">
+                            <div class="photo" data-emoji="🧂"><img src="images/salt-chilli.jpg" alt=""
+                                    onerror="this.remove()"></div><small>salt, chilli powder</small><b>To taste, half
+                                tsp</b>
+                        </div>
+                        <div class="ing">
+                            <div class="photo" data-emoji="🌿"><img src="images/kasoori-methi.jpg" alt=""
+                                    onerror="this.remove()"></div><small>kasoori methi</small><b>1 tsp</b>
+                        </div>
+                        <div class="ing">
+                            <div class="photo" data-emoji="🥛"><img src="images/cream.jpg" alt=""
+                                    onerror="this.remove()"></div><small>tomato ketchup, fresh cream</small><b>1 tsp,
+                                half cup</b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="mt">What People Are Saying</h3>
+            <div class="reviews">
+                <blockquote><span class="who">👩 Alice <i>★★★★★</i></span>Best pasta I've ever made!</blockquote>
+                <blockquote><span class="who">👨 John <i>★★★★★</i></span>Simple and delicious.</blockquote>
+            </div>
+        </section>
+
+        <!-- ========== 4. RECIPE METHOD PAGE ========== -->
+        <section id="method">
+            <h2>Recipe method</h2>
+            <div class="method-grid">
+
+                <ol class="method">
+                    <li>Heat oil, add cumin seeds.</li>
+                    <li>Sauté onions till golden.</li>
+                    <li>Add ginger-garlic paste, then tomato puree.</li>
+                    <li>Add all spices and cook till oil separates.</li>
+                    <li>Add cream/milk + a little water.</li>
+                    <li>Add paneer cubes and mix gently.</li>
+                    <li>Add kasuri methi &amp; garam masala.</li>
+                    <li>Cook 2 minutes and serve hot.</li>
+                </ol>
+
+                <div>
+                    <h3>Nutritional Breakdown</h3>
+                    <p class="sub">Per Serving</p>
+                    <div class="nutri">
+                        <div><small>Calories</small><b>180</b></div>
+                        <div><small>Protein</small><b>5g</b></div>
+                        <div><small>Carbohydrates</small><b>30g</b></div>
+                        <div><small>Fat</small><b>7g</b></div>
+                    </div>
+
+                    <h3 class="mt">Related Recipes</h3>
+                    <div class="related">
+                        <a href="#home"><span>🍝</span> Pasta Primavera</a>
+                        <a href="#home"><span>🥗</span> Caesar Salad</a>
+                    </div>
+
+                    <div class="reviews small">
+                        <blockquote><span class="who">👩 Alice <i>★★★★★</i></span>This salad is fantastic!</blockquote>
+                        <blockquote><span class="who">👨 Bob <i>★★★★★</i></span>Super easy to make.</blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>© 2026 Recipe App. All rights reserved.</span>
+        <a href="#welcome">Back to top</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

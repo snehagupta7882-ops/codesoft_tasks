@@ -1,0 +1,221 @@
+/* ========== 1. COLOURS (yahan se rang badlo) ========== */
+:root {
+  --black: #04060c;
+  --panel: #0a1226;
+  --blue: #1e6bff;
+  --light-blue: #5aa9ff;
+  --text: #e6edf8;
+  --muted: #8d9bb5;
+  --line: #16223d;
+}
+
+/* ========== 2. BASICS ========== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+a { color: var(--light-blue); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--light-blue); outline-offset: 3px; }
+section { max-width: 62rem; margin: 0 auto; padding: 5rem 1.25rem; }
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  border-bottom: 3px solid var(--blue);
+  padding-bottom: .2rem;
+}
+
+/* ========== 3. FLOATING GLOW CIRCLES ========== */
+.orb {
+  position: fixed; z-index: -1;
+  width: 26rem; height: 26rem; border-radius: 50%;
+  filter: blur(90px); opacity: .35;
+  background: var(--blue);
+  animation: float 12s ease-in-out infinite;
+}
+.orb1 { top: -8rem; left: -8rem; }
+.orb2 { bottom: -10rem; right: -8rem; background: #0b3fb8; animation-delay: -6s; }
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(60px, 40px) scale(1.15); }
+}
+
+/* ========== 4. NAVBAR ========== */
+.navbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: .5rem;
+  padding: .9rem 1.5rem;
+  background: rgba(4, 6, 12, .8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  animation: slideDown .8s ease both;
+}
+@keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } }
+.logo { font-weight: 700; font-size: 1.2rem; text-decoration: none; color: var(--light-blue); }
+.navbar nav a {
+  color: var(--text); text-decoration: none;
+  margin-left: 1.2rem; font-size: .95rem; position: relative;
+}
+/* hover par neeche se blue line badhti hai */
+.navbar nav a::after {
+  content: ""; position: absolute; left: 0; bottom: -4px;
+  width: 0; height: 2px; background: var(--blue);
+  transition: width .3s;
+}
+.navbar nav a:hover::after { width: 100%; }
+
+/* ========== 5. HERO ========== */
+.hero { min-height: 85vh; display: flex; flex-direction: column; justify-content: center; }
+.hello { color: var(--muted); font-size: 1.3rem; animation: fadeUp .8s .2s both; }
+
+/* Naam: chalta hua blue gradient */
+.glow-name {
+  font-size: clamp(2.8rem, 10vw, 6rem);
+  line-height: 1.1;
+  background: linear-gradient(90deg, #1e6bff, #8cc4ff, #1e6bff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fadeUp .8s .4s both, shine 4s linear infinite;
+}
+@keyframes shine { to { background-position: 200% center; } }
+
+/* Typing effect: letters ek ek karke aate hain */
+.typing {
+  font-family: "Courier New", monospace;
+  font-size: 1.25rem;
+  color: var(--light-blue);
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  max-width: 100%;
+  border-right: 3px solid var(--blue);
+  margin: .8rem 0 2rem;
+  animation: typing 3s 1s steps(31) forwards, blink .8s step-end infinite;
+}
+@keyframes typing { to { width: 31ch; } }
+@keyframes blink  { 50% { border-color: transparent; } }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } }
+.hero-buttons { animation: fadeUp .8s 1.2s both; }
+
+/* ========== 6. BUTTONS ========== */
+.btn {
+  display: inline-block; padding: .8rem 1.7rem;
+  background: var(--blue); color: #fff;
+  border: 2px solid var(--blue); border-radius: 8px;
+  font-weight: 600; text-decoration: none;
+  position: relative; overflow: hidden;
+  transition: transform .25s, box-shadow .25s;
+}
+.btn:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(30, 107, 255, .55); }
+/* chamakti hui patti jo button par se guzarti hai */
+.btn::before {
+  content: ""; position: absolute; top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .35), transparent);
+  transition: left .6s;
+}
+.btn:hover::before { left: 140%; }
+.btn.outline { background: transparent; color: var(--light-blue); margin-left: .7rem; }
+
+/* ========== 7. ABOUT ========== */
+.about { display: grid; grid-template-columns: 14rem 1fr; gap: 2.5rem; align-items: center; }
+.about p { margin-bottom: 1rem; color: var(--muted); max-width: 38rem; }
+
+/* Photo ke around ghoomta hua blue ring */
+.photo-ring {
+  padding: 5px; border-radius: 50%;
+  background: conic-gradient(var(--blue), transparent 40%, var(--light-blue), transparent 80%, var(--blue));
+  animation: spin 6s linear infinite;
+}
+.photo-ring img {
+  display: block; width: 100%; aspect-ratio: 1;
+  border-radius: 50%; background: var(--panel);
+  animation: spin 6s linear infinite reverse; /* photo seedhi rahe */
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ========== 8. SKILLS ========== */
+.skills { display: grid; gap: 1.2rem; max-width: 36rem; }
+.skill span { display: block; margin-bottom: .3rem; font-weight: 600; }
+.bar { height: 10px; background: var(--panel); border-radius: 99px; overflow: hidden; }
+.bar i {
+  display: block; height: 100%; width: var(--w);
+  background: linear-gradient(90deg, var(--blue), var(--light-blue));
+  border-radius: 99px;
+  animation: grow 1.4s ease-out both;
+}
+@keyframes grow { from { width: 0; } }
+
+/* ========== 9. PROJECTS ========== */
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px; overflow: hidden;
+  transition: transform .35s, border-color .35s, box-shadow .35s;
+}
+/* hover par card upar uthta hai aur blue glow aata hai */
+.card:hover {
+  transform: translateY(-10px);
+  border-color: var(--blue);
+  box-shadow: 0 15px 40px rgba(30, 107, 255, .35);
+}
+.card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .5s; }
+.card:hover img { transform: scale(1.08); }
+.card { overflow: hidden; }
+.card-body { padding: 1.1rem 1.2rem 1.4rem; background: var(--panel); position: relative; }
+.card-body h3 { margin-bottom: .4rem; }
+.card-body p { color: var(--muted); font-size: .98rem; margin-bottom: .7rem; }
+
+/* ========== 10. RESUME & CONTACT ========== */
+#resume p, #contact p { color: var(--muted); margin-bottom: 1.2rem; }
+.contact-list { list-style: none; }
+.contact-list li { margin-bottom: .6rem; }
+.contact-list strong { display: inline-block; min-width: 5.5rem; color: var(--light-blue); }
+
+/* ========== 11. FOOTER ========== */
+footer {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem;
+  padding: 2rem 1.5rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: .95rem;
+}
+footer a { margin-left: 1rem; }
+
+/* ========== 12. SCROLL PAR SECTION APNE AAP AATE HAIN ========== */
+/* Ye sirf un browsers mein chalta hai jo support karte hain (Chrome, Edge, Safari naye).
+   Baaki mein section seedha dikhta hai, kuch bigadta nahi. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: fadeUp linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+  .bar i {
+    animation: grow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+}
+
+/* ========== 13. PHONE ========== */
+@media (max-width: 40rem) {
+  .about { grid-template-columns: 1fr; justify-items: start; }
+  .photo-ring { width: 10rem; }
+  .btn.outline { margin-left: 0; margin-top: .7rem; }
+  .navbar nav a:first-child { margin-left: 0; }
+}
+
+/* Jinko animation se dikkat hoti hai unke liye animation band */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .typing { width: auto; border-right: 0; }
+}
